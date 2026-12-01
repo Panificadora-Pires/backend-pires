@@ -133,11 +133,19 @@ class Command(BaseCommand):
     def _criar_usuarios(self):
         admin, criado = User.objects.get_or_create(
             email='admin@cantina.ifc.edu.br',
-            defaults={'name': 'Administração da Cantina', 'is_staff': True, 'is_superuser': True},
+            defaults={
+                'name': 'Administração da Cantina',
+                'is_staff': True,
+                'is_superuser': True,
+                'email_verified': True,
+            },
         )
         if criado:
             admin.set_password(SENHA_PADRAO)
             admin.save()
+        elif not admin.email_verified:
+            admin.email_verified = True
+            admin.save(update_fields=['email_verified'])
         self._log(admin.email, criado, 'usuário admin')
 
         dados_alunos = [
@@ -147,10 +155,13 @@ class Command(BaseCommand):
         ]
         alunos = []
         for nome, email in dados_alunos:
-            aluno, criado = User.objects.get_or_create(email=email, defaults={'name': nome})
+            aluno, criado = User.objects.get_or_create(email=email, defaults={'name': nome, 'email_verified': True})
             if criado:
                 aluno.set_password(SENHA_PADRAO)
                 aluno.save()
+            elif not aluno.email_verified:
+                aluno.email_verified = True
+                aluno.save(update_fields=['email_verified'])
             alunos.append(aluno)
             self._log(email, criado, 'usuário aluno')
         return admin, alunos
