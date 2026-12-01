@@ -56,17 +56,6 @@ A regra de negócio fica em `services/` de cada aplicação. As aplicações con
 
 Para pagar com Pix ou cartão no ambiente local, preencha no `.env` as credenciais de teste do Mercado Pago (`MERCADO_PAGO_ACCESS_TOKEN` e `MERCADO_PAGO_SANDBOX=True`). O pagamento em dinheiro funciona sem configuração extra.
 
-## Contas de teste
-
-Depois de `pdm run seed_dados` (só com `DEBUG=True`), duas contas já vêm prontas, com e-mail confirmado e a mesma senha, para os professores avaliarem cada perfil:
-
-| Perfil | E-mail | Senha | O que acessa |
-|---|---|---|---|
-| Administrador | `admin@cantina.ifc.edu.br` | `senha123` | Painel, fila de pedidos, catálogo, promoções, relatórios e usuários |
-| Aluno | `joao@aluno.ifc.edu.br` | `senha123` | Cardápio, carrinho, pagamento, pedidos com QR Code, chat, favoritos e perfil |
-
-O seed também cria os alunos `maria@aluno.ifc.edu.br` e `pedro@aluno.ifc.edu.br`, com a mesma senha. São contas fictícias de desenvolvimento: **não crie essas contas na produção**, porque a senha é pública. Para a versão publicada, crie o administrador com `pdm run createsuperuser` e peça aos professores que se cadastrem como aluno.
-
 ## Uso da API
 
 Com `ENABLE_API_DOCS=True` (padrão do `.env.example`), a documentação completa dos endpoints fica disponível em:
